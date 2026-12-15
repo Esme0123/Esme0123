@@ -10,15 +10,66 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: AkashRajpurohit/github-activity-graph@v1
-        with:
-          GH_USERNAME: Esme0123
-          OUTPUT_FILE: activity-graph.svg
-          BG_COLOR: "#F0FDFA"
-          COLOR: "#0891B2"
-          LINE_COLOR: "#06B6D4"
-          POINT_COLOR: "#8B5CF6"
-          AREA: "true"
-          AREA_COLOR: "#A5F3FC"
-          HIDE_BORDER: "true"
-          CUSTOM_TITLE: "Actividad de Commits de Esme"
+      - name: Generar gráfica SVG de commits
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, urllib.request
+          from datetime import datetime
+
+          query = """
+          query {
+            user(login: "Esme0123") {
+              contributionsCollection {
+                contributionCalendar {
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query}).encode(),
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Content-Type": "application/json"}
+          )
+          data = json.loads(urllib.request.urlopen(req).read().decode())
+          days = [d for w in data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]][-30:]
+
+          w, h = 800, 240
+          pad_x, pad_y = 50, 45
+          max_c = max([d["contributionCount"] for d in days] + [1])
+          pts = []
+          for i, d in enumerate(days):
+              x = pad_x + i * (w - 2 * pad_x) / (len(days) - 1)
+              y = h - pad_y - (d["contributionCount"] / max_c) * (h - 2 * pad_y)
+              pts.append((x, y, d["date"][5:], d["contributionCount"]))
+
+          poly_pts = " ".join([f"{x:.1f},{y:.1f}" for x, y, _, _ in pts])
+          area_pts = f"{pts[0][0]:.1f},{h-pad_y} " + poly_pts + f" {pts[-1][0]:.1f},{h-pad_y}"
+
+          circles = "\n".join([f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#8B5CF6" /><text x="{x:.1f}" y="{h-20}" font-size="9" fill="#64748B" text-anchor="middle">{dt if i%5==0 else ""}</text>' for i, (x, y, dt, _) in enumerate(pts)])
+
+          svg = f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" rx="12" fill="#F0FDFA" stroke="#A5F3FC" stroke-width="2"/>
+            <text x="{w/2}" y="26" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0891B2" text-anchor="middle">Actividad de Commits (Últimos 30 días) — Esme</text>
+            <polygon points="{area_pts}" fill="#A5F3FC" fill-opacity="0.5"/>
+            <polyline fill="none" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="{poly_pts}"/>
+            {circles}
+          </svg>'''
+
+          with open("activity-graph.svg", "w") as f:
+              f.write(svg)
+          EOF
+      - name: Guardar gráfica en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add activity-graph.svg
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update activity-graph.svg" && git push)

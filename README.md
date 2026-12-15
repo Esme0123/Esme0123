@@ -1,6 +1,6 @@
-<!-- Banner superior con ondas en tonos agua y cyan pastel (El que sí te funcionó) -->
+<!-- Banner superior SIN el símbolo & que rompía el XML en GitHub -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:A5F3FC,50:67E8F9,100:C4B5FD&height=200&section=header&text=Hola%2C%20soy%20Esme%20%E2%9C%A8&fontSize=42&fontColor=0F172A&fontAlignY=38&desc=Frontend%20Developer%20%7C%20UI%2FUX%20%26%20Full-Stack&descAlignY=58&descSize=18" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:A5F3FC,50:67E8F9,100:C4B5FD&height=200&section=header&text=Hola%2C%20soy%20Esme%20%E2%9C%A8&fontSize=42&fontColor=0F172A&fontAlignY=38&desc=Frontend%20Developer%20%7C%20UI%2FUX%20y%20Full-Stack&descAlignY=58&descSize=18" width="100%" />
 </div>
 
 <!-- Texto animado en tono cyan suave -->
@@ -15,7 +15,7 @@
   <a href="https://linkedin.com/in/tu-usuario" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-7DD3FC?style=for-the-badge&logo=linkedin&logoColor=0F172A" alt="LinkedIn" />
   </a>
-  <a href="mailto:tu-correo@ejemplo.com" target="_blank">
+  <a href="mailto:medina.esmeralda.paula@gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/Email-99F6E4?style=for-the-badge&logo=gmail&logoColor=0F172A" alt="Email" />
   </a>
   <a href="https://tu-portafolio.com" target="_blank">

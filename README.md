@@ -1,4 +1,4 @@
-<!-- Banner superior SIN el símbolo & que rompía el XML en GitHub -->
+<!-- Banner superior con ondas en tonos agua y cyan pastel -->
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:A5F3FC,50:67E8F9,100:C4B5FD&height=200&section=header&text=Hola%2C%20soy%20Esme%20%E2%9C%A8&fontSize=42&fontColor=0F172A&fontAlignY=38&desc=Frontend%20Developer%20%7C%20UI%2FUX%20y%20Full-Stack&descAlignY=58&descSize=18" width="100%" />
 </div>
@@ -43,3 +43,44 @@ const esme = {
   basesDeDatos: ["PostgreSQL", "MySQL"],
   filosofia: "Código limpio + diseño intuitivo = gran experiencia"
 };
+```
+
+<br clear="right"/>
+
+---
+
+### 🩵 Stack Tecnológico
+
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=react,vite,ts,js,html,css,tailwind,sass,figma&perline=9" alt="Frontend Stack" />
+  <br/><br/>
+  <img src="https://skillicons.dev/icons?i=nodejs,express,postgres,mysql,php,python,cpp,git,github&perline=9" alt="Backend y Bases de Datos" />
+</div>
+
+---
+
+### 📈 Gráficas y Actividad en GitHub
+
+<!-- 1. Gráfica de línea de commits generada localmente en tu repo -->
+<div align="center">
+  <img src="./activity-graph.svg" width="95%" alt="Gráfica de línea de commits de Esme" />
+</div>
+
+<br/>
+
+<!-- 2. Métricas con barras de lenguajes y calendario que ya generaste -->
+<div align="center">
+  <img src="./github-metrics.svg" width="95%" alt="Métricas detalladas de Esme" />
+</div>
+
+<br/>
+
+<!-- 3. Racha de contribuciones -->
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=Esme0123&background=F0FDFA&border=A5F3FC&stroke=06B6D4&ring=06B6D4&fire=8B5CF6&currStreakNum=0F172A&sideNums=0F172A&currStreakLabel=0891B2&sideLabels=0891B2&dates=64748B" alt="Racha de contribuciones" />
+</div>
+
+<!-- Banner inferior de cierre -->
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:C4B5FD,50:67E8F9,100:A5F3FC&height=120&section=footer" width="100%" />
+</div>

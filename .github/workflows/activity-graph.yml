@@ -1,0 +1,24 @@
+name: Activity Graph
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: AkashRajpurohit/github-activity-graph@v1
+        with:
+          GH_USERNAME: Esme0123
+          OUTPUT_FILE: activity-graph.svg
+          BG_COLOR: "#F0FDFA"
+          COLOR: "#0891B2"
+          LINE_COLOR: "#06B6D4"
+          POINT_COLOR: "#8B5CF6"
+          AREA: "true"
+          AREA_COLOR: "#A5F3FC"
+          HIDE_BORDER: "true"
+          CUSTOM_TITLE: "Actividad de Commits de Esme"
